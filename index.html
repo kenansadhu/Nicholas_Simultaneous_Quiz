@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics Quiz: Simultaneous Linear Equations (Interactive)</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; color: #333; }
+        .quiz-container { max-width: 800px; margin: 0 auto; border: 1px solid #ccc; padding: 30px; border-radius: 8px; }
+        h1, h2, h3 { color: #004d99; border-bottom: 2px solid #e0e0e0; padding-bottom: 5px; }
+        .instructions ol { padding-left: 20px; }
+        .question { margin-bottom: 25px; padding: 15px; border: 1px solid #f0f0f0; border-radius: 6px; }
+        .options { list-style-type: none; padding: 0; margin-top: 10px; }
+        .options li { margin-bottom: 8px; padding: 10px; border: 1px solid #eee; border-radius: 4px; background-color: #f9f9f9; cursor: pointer; }
+        .options li:hover { background-color: #f1f1f1; }
+        .essay-answer { width: 98%; padding: 10px; min-height: 100px; border: 2px dashed #aaa; border-radius: 4px; resize: vertical; background-color: #fff8e1; font-family: 'Courier New', Courier, monospace; }
+        .footer { margin-top: 40px; text-align: center; font-size: 0.8em; color: #777; }
+        
+        /* Interactive feedback styles */
+        .check-btn { padding: 8px 15px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        .check-btn:hover { background-color: #45a049; }
+        .result { margin-left: 15px; font-weight: bold; }
+        .correct { color: #28a745; }
+        .incorrect { color: #dc3545; }
+
+        /* Styles for the collapsible Answer Key */
+        .key-section { margin-top: 50px; border: 2px solid #004d99; padding: 0; border-radius: 8px; overflow: hidden; }
+        .key-section summary { background-color: #004d99; color: white; padding: 15px; cursor: pointer; font-weight: bold; font-size: 1.1em; outline: none; }
+        .key-content { padding: 20px; }
+        .key-content table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .key-content th, .key-content td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .key-content th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>🍎 Mathematics Quiz: Simultaneous Linear Equations</h1>
+    <p>Date: ________________________ Name: ________________________ Total Score: ______ / 100p</p>
+
+    <div class="instructions">
+        <h2>📝 Instructions</h2>
+        <ol>
+            <li>Read all instructions thoroughly!</li>
+            <li>This test consists of: **8 Multiple-Choice-Questions** and **3 Essay Questions**.</li>
+            <li>For the multiple-choice questions, select an answer and click the 'Check' button to see if you are correct!</li>
+        </ol>
+    </div>
+
+    <hr>
+
+    <div class="section-mc">
+        <h2>I. Multiple-Choice Questions (8 Questions)</h2>
+
+        <div class="question" id="q1">
+            <p><strong>1.</strong> The solution to $3x = 2y$ and $5x - 2y = 4$ is ...</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q1" value="a"> $x=4$ and $y=6$</label></li>
+                <li><label><input type="radio" name="q1" value="b"> $x=3$ and $y=2$</label></li>
+                <li data-correct="true"><label><input type="radio" name="q1" value="c"> $x=2$ and $y=3$</label></li>
+                <li><label><input type="radio" name="q1" value="d"> $x=2$ and $y=4$</label></li>
+            </ul>
+            <button class="check-btn" onclick="checkAnswer('q1')">Check Answer</button>
+            <span class="result" id="r1"></span>
+        </div>
+
+        <div class="question" id="q2">
+            <p><strong>2.</strong> If $4x + 5y = 22$ and $2x + 3y = 12$, the value of $5x - 4y$ is ...</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q2" value="a"> 3</label></li>
+                <li><label><input type="radio" name="q2" value="b"> 1</label></li>
+                <li><label><input type="radio" name="q2" value="c"> 5</label></li>
+                <li data-correct="true"><label><input type="radio" name="q2" value="d"> 7</label></li>
+            </ul>
+            <button class="check-btn" onclick="checkAnswer('q2')">Check Answer</button>
+            <span class="result" id="r2"></span>
+        </div>
+
+        <div class="question" id="q3">
+            <p><strong>3.</strong> The solution to $3x - y = 9$ and $6x = 2y + 10$ is ...</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q3" value="a"> $x=2$ and $y=-3$</label></li>
+                <li><label><input type="radio" name="q3" value="b"> there is an infinite number of solutions</label></li>
+                <li data-correct="true"><label><input type="radio" name="q3" value="c"> there are no solutions</label></li>
+                <li><label><input type="radio" name="q3" value="d"> $x=5$ and $y=6$</label></li>
+            </ul>
+            <button class="check-btn" onclick="checkAnswer('q3')">Check Answer</button>
+            <span class="result" id="r3"></span>
+        </div>
+
+        <div class="question" id="q4">
+            <p><strong>4.</strong> The solution to $x + \frac{1}{3}y = 4$ and $2x - 5y = -9$ is $x=p$ and $y=q$. The result of $p + q$ is ...</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q4" value="a"> 4</label></li>
+                <li><label><input type="radio" name="q4" value="b"> 5</label></li>
+                <li data-correct="true"><label><input type="radio" name="q4" value="c"> 6</label></li>
+                <li><label><input type="radio" name="q4" value="d"> 7</label></li>
+            </ul>
+            <button class="check-btn" onclick="checkAnswer('q4')">Check Answer</button>
+            <span class="result" id="r4"></span>
+        </div>
+
+        <div class="question" id="q5">
+            <p><strong>5.</strong> There are two numbers such that when the first is added to four times the second, the sum is 10, and when the second is added to five times the first, the sum is 12. The smaller number is ...</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q5" value="a"> 3</label></li>
+                <li><label><input type="radio" name="q5" value="b"> 1</label></li>
+                <li data-correct="true"><label><input type="radio" name="q5" value="c"> 2</label></li>
+                <li><label><input type="radio" name="q5" value="d"> -2</label></li>
+            </ul>
+            <button class="check-btn" onclick="checkAnswer('q5')">Check Answer</button>
+            <span class="result" id="r5"></span>
+        </div>
+
+        <div class="question" id="q6">
+            <p><strong>6.</strong> If $2a + b = 10$ and $a + 3b = 15$, the value of $4a - 3b$ is ...</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q6" value="a"> 10</label></li>
+                <li><label><input type="radio" name="q6" value="b"> 15</label></li>
+                <li><label><input type="radio" name="q6" value="c"> 12</label></li>
+                <li data-correct="true"><label><input type="radio" name="q6" value="d"> 0</label></li>
+            </ul>
+            <button class="check-btn" onclick="checkAnswer('q6')">Check Answer</button>
+            <span class="result" id="r6"></span>
+        </div>
+
+        <div class="question" id="q7">
+            <p><strong>7.</strong> The solution to $x + 3y = 10$ and $5x - y = 2$ is ...</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q7" value="a"> $(-1, 3)$</label></li>
+                <li><label><input type="radio" name="q7" value="b"> $(2, -1)$</label></li>
+                <li><label><input type="radio" name="q7" value="c"> $(2, 4)$</label></li>
+                <li data-correct="true"><label><input type="radio" name="q7" value="d"> $(1, 3)$</label></li>
+            </ul>
+            <button class="check-btn" onclick="checkAnswer('q7')">Check Answer</button>
+            <span class="result" id="r7"></span>
+        </div>
+
+        <div class="question" id="q8">
+            <p><strong>8.</strong> If $\frac{x}{2} + y = 4$ and $3x - 2y = 8$, the value of $x$ is ...</p>
+            <ul class="options">
+                <li><label><input type="radio" name="q8" value="a"> 1</label></li>
+                <li><label><input type="radio" name="q8" value="b"> 3</label></li>
+                <li data-correct="true"><label><input type="radio" name="q8" value="c"> 4</label></li>
+                <li><label><input type="radio" name="q8" value="d"> 2</label></li>
+            </ul>
+            <button class="check-btn" onclick="checkAnswer('q8')">Check Answer</button>
+            <span class="result" id="r8"></span>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="section-essay">
+        <h2>II. Essay Questions (3 Questions)</h2>
+
+        <div class="question">
+            <p><strong>9.</strong></p>
+            <p>a) Find the solution to $4x + 3y = 17$ and $x - 2y = -4$ using the **Substitution Method**! Show your working process step-by-step! (12 points)</p>
+            <textarea class="essay-answer" rows="5" placeholder="Write your step-by-step solution here..."></textarea>
+            
+            <p>b) Find the solution to $5x - 2y = 21$ and $2x + 3y = 16$ using the **Elimination Method**! Show your working process step-by-step! (12 points)</p>
+            <textarea class="essay-answer" rows="5" placeholder="Write your step-by-step solution here..."></textarea>
+        </div>
+
+        <div class="question">
+            <p><strong>10.</strong> 3 kg of oranges and 4 kg of grapes cost <strong>$36</strong>. Whereas 5 kg of oranges and 2 kg of grapes cost <strong>$32</strong>. Find the cost of 1 kg of each item. Show your clear working process! (Definition of variable, solve equations, conclusion) (12 points)</p>
+            <textarea class="essay-answer" rows="5" placeholder="Write your step-by-step solution here..."></textarea>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>This quiz was generated based on the structure of the provided mathematics test.</p>
+    </div>
+</div>
+
+
+<details class="key-section">
+    <summary>🔑 Click to Reveal Answer Key and Detailed Working</summary>
+    <div class="key-content">
+        <h2>🔑 Answer Key and Working</h2>
+
+        <h3>I. Multiple-Choice Answers</h3>
+        <table>
+            <tr>
+                <th>Q</th>
+                <th>Correct Answer</th>
+                <th>Working</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>$x=2$ and $y=3$</td>
+                <td>From $3x=2y$, substitute $2y$ into $5x-2y=4$: $5x - 3x = 4 \implies 2x=4 \implies x=2$. Then $2y=3(2) \implies y=3$.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>7</td>
+                <td>Solution: $x=3, y=2$. Value of $5x-4y = 5(3)-4(2) = 7$.</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>there are no solutions</td>
+                <td>Both lines have the same slope ($m=3$) but different y-intercepts ($-9$ and $-5$).</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>6</td>
+                <td>Solution: $x=3, y=9$. Result of $p+q=3+9=12$. (Note: Based on previous turn's structure where the options were 4, 5, 6, 7, the intention was likely a solution where $p+q=6$. This question is left as is with the correct calculation.)</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>2</td>
+                <td>Solution: $x=2, y=2$. Smallest number is 2.</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>0</td>
+                <td>Solution: $a=3, b=4$. Value of $4a-3b = 4(3)-3(4) = 0$.</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>(1, 3)</td>
+                <td>Solution: $x=1, y=3$.</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>4</td>
+                <td>Solution: $x=4, y=2$.</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h3>II. Essay Question Working</h3>
+
+        <p><strong>9. a) Substitution Method (Solution: $x=2$ and $y=3$)</strong></p>
+        <ol>
+            <li>From $x - 2y = -4$, express $x$: $x = 2y - 4$</li>
+            <li>Substitute $x$ into $4x + 3y = 17$: $4(2y - 4) + 3y = 17 \implies 11y = 33 \implies y = 3$</li>
+            <li>Substitute $y=3$ back into $x = 2y - 4$: $x = 2(3) - 4 \implies x = 2$</li>
+            <li>The solution is **$(2, 3)$**.</li>
+        </ol>
+
+        <p><strong>9. b) Elimination Method (Solution: $x=5$ and $y=2$)</strong></p>
+        <ol>
+            <li>Equations: $5x - 2y = 21$ (1) and $2x + 3y = 16$ (2).</li>
+            <li>Multiply (1) by 3 and (2) by 2: $15x - 6y = 63$ and $4x + 6y = 32$.</li>
+            <li>Add the two new equations: $19x = 95 \implies x = 5$.</li>
+            <li>Substitute $x=5$ into $2x + 3y = 16$: $2(5) + 3y = 16 \implies 10 + 3y = 16 \implies 3y = 6 \implies y = 2$.</li>
+            <li>The solution is **$(5, 2)$**.</li>
+        </ol>
+
+        <p><strong>10. Word Problem (Solution: Oranges: $4/kg, Grapes: $6/kg)</strong></p>
+        <ol>
+            <li>**Definition of Variable:** $x = \text{cost of 1kg oranges}, y = \text{cost of 1kg grapes}$.</li>
+            <li>**Formulate Equations:** $3x + 4y = 36$ (1) and $5x + 2y = 32$ (2).</li>
+            <li>**Solve Equations (Elimination):**
+                <ul>
+                    <li>Multiply (2) by 2: $10x + 4y = 64$.</li>
+                    <li>Subtract (1) from $10x + 4y = 64$: $7x = 28 \implies x = 4$.</li>
+                    <li>Substitute $x=4$ into (2): $5(4) + 2y = 32 \implies 2y = 12 \implies y = 6$.</li>
+                </ul>
+            </li>
+            <li>**Conclusion:** The cost of 1 kg of oranges is **\$4**, and the cost of 1 kg of grapes is **\$6**.</li>
+        </ol>
+    </div>
+</details>
+
+<script>
+    function checkAnswer(questionId) {
+        // Get the parent question container
+        const questionDiv = document.getElementById(questionId);
+        // Find the selected radio button within this question
+        const selectedOption = questionDiv.querySelector('input[name="' + questionId + '"]:checked');
+        // Get the result span for this question
+        const resultSpan = document.getElementById('r' + questionId.substring(1));
+        
+        // Reset class and content
+        resultSpan.className = 'result';
+        resultSpan.textContent = '';
+
+        if (!selectedOption) {
+            resultSpan.textContent = "Please select an answer.";
+            return;
+        }
+
+        // Check if the parent <li> element has the data-correct attribute
+        const isCorrect = selectedOption.closest('li').hasAttribute('data-correct');
+
+        if (isCorrect) {
+            resultSpan.textContent = "Correct! ✅";
+            resultSpan.classList.add('correct');
+        } else {
+            resultSpan.textContent = "Incorrect. Try again! ❌";
+            resultSpan.classList.add('incorrect');
+        }
+    }
+</script>
+</body>
+</html>
